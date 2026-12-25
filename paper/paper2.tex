@@ -1,0 +1,611 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{law}[theorem]{Computational Law}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\Duniv}{D_{\mathrm{univ}}}
+\newcommand{\FF}{\mathbb{F}}
+
+\title[Small-$K$ rank laws for Stepanov's matrix]{Small-$K$ rank laws for Stepanov's auxiliary-polynomial matrix\\ on hyperelliptic curves:\\ Theorem A, the $J=1$ staircase, and two verified computational laws}
+\author{David Hudson}
+\address{Independent researcher, Yoakum, Texas}
+\email{Davidhudson.weg@gmail.com}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 11G20; Secondary 11T06, 14G15, 11Y16}
+\keywords{Stepanov's method, hyperelliptic curves, exact rank, staircase law, left kernel, Pad\'e flatness}
+
+\begin{document}
+
+\begin{abstract}
+This is a companion to the paper \emph{Exact rank questions for Stepanov's auxiliary-\hspace{0pt}polynomial matrix for hyperelliptic curves}\cite{Hudson2026}. That paper studies the condition matrix of Stepanov's method for $y^2=f(x)$ when the column count is large. Here we study the same matrix $W(f;m,J,K)$ in the small-$K$ range $1\le J\le m$, where (for $1\le J<m$) the generic rank can fall below the Weierstrass-corrected baseline $\gen(g,m,J,K)$.
+
+We keep a strict split between results proved by hand and laws that are verified by exact computation but not proved. Proved by hand: Theorem~A, the exact generic rank at $J=m-1$, $m\ge3$, for $K\ge\max(2d,(m-2)d)$; an unconditional staircase theorem for $J=1$, $K\ge m$, valid for every squarefree $f$ in characteristic not $2$, together with an explicit basis of the left kernel when $m=2$, $J=1$, and $\operatorname{char}\FF\nmid 2d$; the slice $K=1$ of the small-$K$ rule, the orientation-switch lemma used in its attempted proof, and the sub-range $2K\le m$ of the small-$K$ rule, for every $J\ge1$ and every squarefree $f$; a bounded-$J$ part of the upper half $m/2<K<m$, for $J$ up to an explicit threshold and only when $2K-m\le\lceil(m-1)/2\rceil$, under $\operatorname{char}=0$ or $p>d+2m-4$; and the Pad\'e-flatness obstruction for $m-J\ge2$. Not proved: the rule $\rank W=2JK$ for the rest of $m/2<K<m$ and $1\le J\le m$, whose hand proof stops at a root-evaluation gap (gap~G1); and the generic staircase law $\rank_{\mathrm{gen}}=\min\bigl(2JK,\gen-E(g,m,L)\bigr)$ for $J\ge2$, $m\ge3$ and $K\ge m$. Both are stated as computational laws. All computations quoted here are exact finite-field or rational algebra, and they are not a substitute for a hand proof.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $f$ be monic and squarefree of degree $d=2g+1$, $g\ge1$, over $\mathbb{Q}$ or $\Fp$ with $p$ odd, and let $C:y^2=f(x)$. Stepanov's method \cite{Stepanov1969,Stepanov1970}, in the form streamlined by Bombieri \cite{Bombieri1973} and Schmidt \cite{Schmidt1976}, produces a nonzero auxiliary polynomial
+\[
+  A(x)=\sum_{j=0}^{J-1}\bigl(r_j(x)+s_j(x)f(x)^{c}\bigr)x^{jp},\qquad c=\frac{p-1}{2},\quad \deg r_j,\deg s_j<K,
+\]
+that vanishes to order $m$ on the quadratic residues of $f$. The vanishing conditions are linear in the $2JK$ coefficients of the $r_j$ and $s_j$. Write $W(f;m,J,K)$ for the matrix of these conditions, grouped by rung $k=0,\dots,m-1$. For point counting an upper bound on $\rank W$ is enough. The companion paper \cite{Hudson2026} determines the universal row relations coming from the $2g+2$ Weierstrass points and studies the exact rank when $K$ is large.
+
+The present paper concerns the range $1\le J\le m$ (and $1\le J<m$ for the staircase) with $K$ small relative to $m$ and to the threshold $K_{\min}$ defined in Section~\ref{sec:setup}. In that range the generic rank is smaller than $\min(2JK,\gen)$, and the shortfall is described by a staircase count $E(g,m,L)$ of extra row relations, $L=J+K-1$.
+
+\subsection*{Status of the results}
+The distinction between proved theorems and verified computational laws is part of the statement of the paper.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.20\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Statement & Range & Status \\
+\midrule
+Theorem~A: $\rank W=\gen$ & $J=m-1$, $m\ge3$, $K\ge\max(2d,(m-2)d)$ & Proved by hand \\
+$J=1$ staircase: $\rank W=2K=\min(2K,\gen-E)$ & $J=1$, $K\ge m$, every squarefree $f$, $\operatorname{char}\ne2$ & Proved by hand \\
+Explicit left-kernel basis of dimension $d-1$ & $m=2$, $J=1$, $\operatorname{char}\FF\nmid 2d$ & Proved by hand \\
+Slice $K=1$: $\rank W=2J$ & $K=1$, $m\ge2$, $1\le J\le m$, $\operatorname{char}=0$ or $p>m$ & Proved by hand \\
+Orientation switch (Lemma~\ref{lem:switch}) & $\operatorname{char}=0$ or $p>m$ & Proved by hand \\
+Sub-range $2K\le m$: $\rank W=2JK$ & $1\le K\le m/2$, every $J\ge1$, every squarefree $f$, $\operatorname{char}=0$ or $p>m$ & Proved by hand \\
+Bounded $J$ in $m/2<K<m$: $\rank W=2JK$ & $2K-m\le\lceil(m-1)/2\rceil$, $J\le B(d,m,K)$, $\operatorname{char}=0$ or $p>d+2m-4$ & Proved by hand \\
+Pad\'e-flatness obstruction, $m-J\ge2$ & $x^5+x$, $(g,m,J)=(2,5,3)$ & Recorded obstruction; see Section~\ref{sec:pillar3} \\
+Rule $\rank W=2JK$ & rest of $m/2<K<m$, $1\le J\le m$ & Computational law; hand proof open at G1 \\
+Staircase $\rank_{\mathrm{gen}}=\min(2JK,\gen-E)$ & $J\ge2$, $m\ge3$, $K\ge m$ & Computational law; open \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\subsection*{Global regime map}
+Table~\ref{tab:global-rank-map} places the regimes of this paper next to the large-$K$ regime of the companion paper~\cite{Hudson2026}. The status column is the status in this manuscript.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Rank regimes of $W(f;m,J,K)$ for $y^2=f(x)$, with $f$ squarefree of degree $d=2g+1$.}
+\label{tab:global-rank-map}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.28\textwidth}p{0.22\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Regime & Exact rank & Status & Reference \\
+\midrule
+$1\le K\le m/2$ & $2JK$, every $J\ge1$ & Proved, $\operatorname{char}=0$ or $p>m$ & Theorem~\ref{thm:halfm} \\
+$m/2<K<m$, bounded $J$ & $2JK$ for $J\le B(d,m,K)$, if $2K-m\le\lceil(m-1)/2\rceil$ & Proved, $\operatorname{char}=0$ or $p>d+2m-4$ & Theorem~\ref{thm:boundedj} \\
+$m/2<K<m$, $1\le J\le m$ & $2JK$ & Computational law; rest open & Law~\ref{law:kltm} \\
+$m\le K<K_{\min}$ & $\min\bigl(2JK,\gen-E(g,m,L)\bigr)$ generically & $J=1$ proved; $J\ge2$ verified & Sections~\ref{sec:j1} and~\ref{sec:staircase} \\
+$K\ge K_{\min}$ & generic rank $\min(2JK,\gen)$ & Proved for $J=1$, and for $J=m-1$ in the range of Theorem~A; otherwise open & Companion paper; Conjecture~\ref{conj:refined} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Section~\ref{sec:setup} fixes notation. Section~\ref{sec:thmA} proves Theorem~A. Section~\ref{sec:j1} proves the $J=1$ staircase and the $m=2$ left-kernel basis. Section~\ref{sec:smallk} proves the $K=1$ slice, the orientation switch, the sub-range $2K\le m$ and a bounded-$J$ part of $m/2<K<m$, and states the $K<m$ computational law together with the obstruction G1. Section~\ref{sec:staircase} states the $K\ge m$ staircase law, records the partial progress on its extra relations, and separates the special curves that drop below the generic rank. Section~\ref{sec:pillar3} records the $m-J\ge2$ obstruction. Section~\ref{sec:counts} collects the exact computational counts. Section~\ref{sec:concl} concludes.
+
+\section{Setup and notation}\label{sec:setup}
+
+Let $d=2g+1$ and $L=J+K-1$. Let $\FF$ be $\mathbb{Q}$ or $\Fp$. The columns of $W(f;m,J,K)$ are indexed by the coefficients of polynomials $r_j,s_j$ of degree less than $K$, $0\le j<J$, so there are $2JK$ columns. Put
+\[
+  A_k=\sum_{j<J}x^j D^k r_j,\qquad S_k=\sum_{j<J}x^j D^k s_j,
+\]
+where $D=d/dx$. Define $H_0=1$ and $H_{i+1}=-(2i+1)f'H_i+2fH_i'$. The scaled rung-$k$ polynomial is
+\begin{equation}\label{eq:Pk}
+  P_k=2^k f^k(A_k+S_k)+\sum_{n<k}\binom{k}{n}2^n f^n H_{k-n}S_n.
+\end{equation}
+The rows of rung $k$ are the coefficients of $P_k$. Block $k$ has $N_k=L+k(d-1)$ possibly nonzero rows. A right-kernel vector is a tuple $(r_j,s_j)$ with $P_k=0$ for all $0\le k<m$.
+
+The companion paper \cite{Hudson2026} proves that the rows satisfy at least $\Duniv(g,m)$ linearly independent relations coming from the Weierstrass points, and that
+\begin{equation}\label{eq:gen}
+  \gen(g,m,J,K)=m(J+K)+(g-1)\frac{m(m-1)}{2}+g\Bigl\lfloor\frac m2\Bigr\rfloor-\Bigl\lceil\frac m2\Bigr\rceil
+\end{equation}
+equals $\sum_{k<m}N_k-\Duniv(g,m)$. Hence $\rank W\le\gen(g,m,J,K)$. Write $t=\lfloor m/2\rfloor$ and
+\[
+  L_{\min}(g,m)=2t(g+1)+(m\bmod 2),\qquad K_{\min}(g,m,J)=L_{\min}(g,m)-J+1.
+\]
+
+\begin{definition}[Staircase count]\label{def:E}
+For $m=2t$ even,
+\[
+  E(g,m,L)=1\cdot\max(0,L_{\min}-L)+\sum_{i=1}^{t-1}2\max\bigl(0,\,L_{\min}-(2g-1)-(i-1)(2g-2)-L\bigr).
+\]
+For $m=2t+1$ odd,
+\[
+  E(g,m,L)=\sum_{i=0}^{t-1}2\max\bigl(0,\,L_{\min}-i(2g-2)-L\bigr).
+\]
+\end{definition}
+
+The count $E$ depends on $J$ and $K$ only through $L=J+K-1$. It is nonincreasing in $L$. The identity $E(g,m,L)=0\iff L\ge L_{\min}(g,m)$ holds because the highest threshold is $L_{\min}$ and its weight is positive; it was checked for $g\in\{1,\dots,5\}$ and $m\in\{2,\dots,12\}$.
+
+\section{Theorem A}\label{sec:thmA}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Let $m\ge3$ and $J=m-1$. Assume $f$ is monic and squarefree with $\gcd(f',f'')=1$, and $\operatorname{char}\FF=0$ or $p>\max(m,2g+2m-5)$. Then for all $K\ge\max\bigl(2d,(m-2)d\bigr)$,
+\[
+  \rank W(f;m,m-1,K)=\gen(g,m,m-1,K).
+\]
+\end{theorem}
+
+The restriction $m\ge3$ is necessary. At $m=2$, $J=1$, the matrix has $2K$ columns while $\gen(g,2,1,K)=2K+d-1>2K$. The case $J=1$ is settled separately in Section~\ref{sec:j1}, where $\rank W=2K$. The condition $p\nmid d$ is not needed: for $m\ge3$, $2g+2m-5=d+2(m-3)\ge d$, so $p>2g+2m-5$ already forces $p>d$.
+
+On $\ker(M_{0..J-1})$ one has the Leibniz elimination
+\begin{equation}\label{eq:leibniz}
+  P_J=2^J f^J\sum_{k<J}(-1)^{J-1-k}\binom{J}{k}\Bigl[D^{J-k}A_k-f^{1/2}D^{J-k}\bigl(f^{-1/2}A_k\bigr)\Bigr].
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\textbf{Step 1: top-boundary peeling} (offsets $u=0,\dots,J-2$). At total degree $L-1-u$ there are $2(u+1)$ boundary variables. Their top-coefficient matrix on rungs $0,\dots,J$ is a falling-factorial matrix evaluated at the integers $a\in\{K-1-u,\dots,K-1\}$ and the half-integers $a-d/2$. Since $d$ is odd, and $p>d+2(J-2)=2g+2m-5$ keeps these points distinct modulo $p$, the matrix has full rank $\min(J+1,2(u+1))$. That equals the number of rungs not removed by the universal relations at $\infty$ from Proposition~2 of \cite{Hudson2026}. Peeling downward leaves $\deg P_k<K+k(d-1)$ for every $k$.
+
+\textbf{Step 2: interior bijection.} On the interior ($j+a\le K-1$), the maps $(r_j)\mapsto(A_k)$ and $(s_j)\mapsto(S_k)$ are bijections onto $\bigoplus_{k<J}\FF[x]_{<K-k}$. The blocks are anti-triangular for $0\le n\le J-2$ and Vandermonde for $J-1\le n\le K-1$, and both are invertible for $p>m$.
+
+\textbf{Step 3: surjectivity on rungs $0,\dots,J-1$.} At each root $\alpha$ of $f$, with $y=x-\alpha$, the diagonal $m'=n+j\le J-2$ gives a matrix $M_{m'}$ whose entries are
+\[
+  \binom{k}{n}\,2^n\,(-1)^{k-n}\,(2(k-n)-1)!!\;f'(\alpha)^{k}.
+\]
+The exponent is $f'(\alpha)^k$, because $H_{k-n}(\alpha)=(-1)^{k-n}(2(k-n)-1)!!\,f'(\alpha)^{k-n}$ and $f^n=f'(\alpha)^n y^n+O(y^{n+1})$. The scalar $f'(\alpha)^k\ne0$ is the same for the whole row, so it does not change the rank. Every maximal square submatrix is a nonsingular falling-factorial matrix ($p>m$), so $\rank M_{m'}=\min(J-1-m',m'+1)$. Summing over $m'$ matches the dimension of $\bigoplus_{k<J}\FF[x]/(f^k)$ modulo the universal relations. By the Chinese remainder theorem, targets are matched modulo $(f^0,\dots,f^{J-1})$ using $S_n$ of degree less than $(J-1-n)d\le K-n$, which needs $K\ge(J-1)d=(m-2)d$. Then $A_k$ is solved for directly.
+
+\textbf{Step 4: surjectivity of $P_J/f^t$ on $\ker(M_{0..J-1}^{\mathrm{int}})$, $t=\lfloor J/2\rfloor$.}
+\begin{enumerate}
+\item[(a)] \emph{Modulo $f^{J-1-t}$.} For $t\le m'\le J-2$, appending row $k=J$ raises the rank of $M_{m'}$ by $1$. The Chinese remainder theorem then matches any target modulo $f^{J-1-t}$.
+\item[(b)] \emph{Modulo $f'$, without disturbing (a).} Set $S_0=\dots=S_{J-3}=0$, $A_0=\dots=A_{J-3}=0$, $A_{J-2}=fB$, $S_{J-2}=-fB$, $A_{J-1}=0$ and
+\[
+  S_{J-1}=-\frac{J-1}{2}\,f'B,\qquad \deg B<d-1.
+\]
+The sign is minus. With this sign the family lies in $\ker(M_{0..J-1}^{\mathrm{int}})$, and \eqref{eq:leibniz} gives
+\[
+  P_J=-2^J\binom{J}{2}f^{J-1}\Bigl(\tfrac14(f')^2B+\tfrac12 ff''B+ff'B'\Bigr),
+\]
+so $P_J/f^t\equiv -2^{J-1}\binom{J}{2}f^{J-t}f''\,B\pmod{f'}$. With $\gcd(f,f')=\gcd(f',f'')=1$ and $p>m$, the multiplier is a unit in $\FF[x]/(f')$, so $B$ matches the target modulo $f'$. The degree bound $\deg(fB)<2d-1\le K-(J-2)$ holds for $K\ge\max(2d,(m-2)d)$. The opposite sign fails: rung $P_{J-1}$ does not vanish.
+\item[(c)] \emph{Multiples of $f^{J-1-t}f'$.} Set $S_{J-1}=-A_{J-1}$ with all lower components zero. Then \eqref{eq:leibniz} gives $P_J/f^t=2^{J-1}J f^{J-1-t}f'A_{J-1}$, a multiplication of order zero. Dividing the remaining target gives $\deg A_{J-1}<K-(J-1)$, exactly the available degree space.
+\end{enumerate}
+The three pieces together give surjectivity onto the quotient by the universal relations, hence $\rank W=\gen$.
+\end{proof}
+
+\begin{remark}[The case $(m,J)=(3,2)$]\label{rem:32}
+When $J=2$, one has $J-1-t=0$, so Step~4(a) is vacuous. Write $r=\deg\gcd(f',f'')+2$. Step~4(b) has image of codimension $\deg\gcd(f',f'')=r-2$ in $\FF[x]/(f')$. For the matching upper bound: $P_0=0$ gives $S_0=-A_0$, and $P_1=2f(A_1+S_1)-f'S_0=0$ gives $f\mid f'S_0$. Since $f$ is squarefree, $f\mid S_0$, so $S_0=-fB$. Every kernel element is therefore a Step~4(b) element plus a Step~4(c) element ($A_1$ free, $S_1=-A_1$). Hence
+\[
+  \rank W(f)=\gen-(r-2)
+\]
+for every squarefree $f$, even when $\gcd(f',f'')\ne1$, for $K\ge2d$. The covering of $\FF[x]/(f')$ already works for $K\ge2d-1$, so the bound $K\ge2d$ is safe but not sharp.
+\end{remark}
+
+The hypothesis $\gcd(f',f'')=1$ is needed for $m\ge4$. The curve $f=x^5+x^3+1$ has $\gcd(f',f'')=x$, and at $(g,m,J,K)=(2,4,3,10)$ it has rank $59<\gen=60$ over $\mathbb{Q}$. A separate check on $f=x^5+x^3+x$ shows that $\gcd(f,f'')=1$ is not needed, but that curve has $\gcd(f',f'')=1$, so it does not test the hypothesis $\gcd(f',f'')=1$.
+
+\section{The \texorpdfstring{$J=1$}{J=1} staircase}\label{sec:j1}
+
+\begin{lemma}\label{lem:j1kernel}
+Let $J=1$, $m\ge2$, $\operatorname{char}\FF\ne2$, and let $f$ be squarefree. Then the right kernel of $W(f;m,1,K)$ is zero for every $K\ge1$, so $\rank W=2K$.
+\end{lemma}
+
+\begin{proof}
+Write $r=r_0$ and $s=s_0$. Then $P_0=r+s$ and $P_1=2f(r'+s')-f's$, so $P_1=2fP_0'-f's$. Hence
+\begin{equation}\label{eq:recon}
+  f's=2fP_0'-P_1,\qquad f'r=P_1-2fP_0'+f'P_0.
+\end{equation}
+If the column vector lies in the right kernel, then $P_0=P_1=0$, so $f's=0$ and $f'r=0$. Squarefreeness gives $f'\ne0$, and $\FF[x]$ is an integral domain, so $r=s=0$. The hypothesis $m\ge2$ is used so that rung $1$ exists.
+\end{proof}
+
+\begin{lemma}\label{lem:slack}
+For $J=1$ and $K\ge m$, $\gen(g,m,1,K)-E(g,m,K)\ge2K$.
+\end{lemma}
+
+\begin{proof}
+Increasing $K$ by $1$ increases $\gen$ by $m$ and increases $2K$ by $2$, so $\gen-2K$ increases by $m-2\ge0$. Also $E$ is nonincreasing in $L=K$. Thus $\gen-E-2K$ is nondecreasing in $K$, and it is enough to check $K=m$.
+
+Even $m=2t$. Here $\gen(g,2t,1,K)-2K=2(t-1)K+2t\bigl(1+t(g-1)\bigr)$. At $K=m=2t$ one has $L=2t$ and $L_{\min}=t(d+1)=2t(g+1)$, so $L_{\min}-L=2tg$. For $t=1$ the sum in Definition~\ref{def:E} is empty and $E=d-1=2g$. For $t\ge2$ the last summand, at $i=t-1$, equals $2t+2g-3>0$, so every summand is positive, and
+\[
+  E(g,2t,2t)=2t^2(g+1)-4t+2.
+\]
+The slack $\gen-E-2K$ at $K=m$ is $2t-2=m-2\ge0$.
+
+Odd $m=2t+1$. Here $\gen(g,2t+1,1,K)-2K=(2t-1)K+2gt^2+2gt-2t^2$. At $K=m$ one has $L_{\min}-L=2tg$. The last odd summand equals $2t+2g-2>0$, and
+\[
+  E(g,2t+1,2t+1)=2t\bigl(t+g(t+1)-1\bigr).
+\]
+The slack at $K=m$ is $2t-1=m-2\ge0$.
+\end{proof}
+
+\begin{theorem}[$J=1$ staircase]\label{thm:j1}
+Let $J=1$, $m\ge2$, $K\ge m$, let $f$ be squarefree, and let $\operatorname{char}\FF\ne2$. Then
+\[
+  \rank W(f;m,1,K)=2K=\min\bigl(2K,\gen(g,m,1,K)-E(g,m,K)\bigr).
+\]
+The same equality holds for every squarefree $f$, not only for generic $f$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:j1kernel} gives $\rank W=2K$. Lemma~\ref{lem:slack} gives $\gen-E\ge2K$. Hence the minimum equals $2K$. Since $1\le J<m$ and $m=2$ force $J=1$, this proves the staircase law for every $m=2$ cell with $K\ge2$ and $1\le J<m$. Special curves cannot drop below the law when $J=1$.
+\end{proof}
+
+\begin{proposition}[Explicit left kernel for $m=2$, $J=1$]\label{prop:m2basis}
+Let $m=2$, $J=1$, $K\ge1$, let $f$ be squarefree of degree $d$, and let $\operatorname{char}\FF\nmid 2d$. The $d-1$ coefficients of
+\[
+  Q\bmod f',\qquad Q:=2fP_0'-P_1,
+\]
+are linearly independent linear forms on the row space, they annihilate $W$, and they form a basis of the left kernel of $W$.
+\end{proposition}
+
+\begin{proof}
+Here $N_0=L=K$ and $N_1=K+d-1$, so the number of rows is $2K+d-1$. Also $\Duniv(g,2)=0$, and $\gen=2K+d-1$ equals the number of rows. From \eqref{eq:recon}, $f'$ divides $Q$ on the image of $W$.
+
+For the degree: since $\operatorname{char}\FF\nmid d$ we have $\deg(f')=d-1$, and $\deg P_0<K$, $\deg P_1<K+d-1$ give $\deg Q<K+d-1=\deg(f')+K$. If $f'$ divides $Q$, the quotient automatically has degree less than $K$. Thus the image is cut out by the $d-1$ coefficients of $Q\bmod f'$.
+
+These $d-1$ functionals are linearly independent on the ambient row space: $P_1$ contributes $-P_1$ to $Q$, the $P_1$ block has length $N_1=K+d-1\ge d-1$, and reduction modulo $f'$ is surjective on that block.
+
+By Lemma~\ref{lem:j1kernel}, $\rank W=2K$, so the left kernel has dimension $(2K+d-1)-2K=d-1$. The $d-1$ independent annihilating functionals therefore form a basis of the left kernel.
+\end{proof}
+
+\begin{remark}
+This is a basis of the whole left kernel. It is not a basis of exactly $E$ relations: $\gen-\rank=d-1$, while $E(g,2,K)=\max(0,d+1-K)$. The two agree at $K=2$ and differ for $K>2$, where the column count binds and $\gen-\rank>E$.
+\end{remark}
+
+\section{The small-\texorpdfstring{$K$}{K} range}\label{sec:smallk}
+
+\subsection{Translation identity}
+
+Assume $\operatorname{char}\FF=0$ or $p>m$, so that $2$ and the factorials $k!$ for $k<m$ are invertible. Let $\widetilde R(u)=\sum_{j<J}x^j r_j(x+u)$ and $\widetilde S(u)=\sum_{j<J}x^j s_j(x+u)$. In the coefficient ring $\FF(x)(\sqrt{f(x)})[[u]]$,
+\[
+  \sum_{k\ge0}\frac{P_k}{2^k f^k}\frac{u^k}{k!}=\widetilde R(u)+\sqrt{\frac{f(x)}{f(x+u)}}\,\widetilde S(u).
+\]
+The ring is not $\FF[[u]]$. Hence $P_k=0$ for $0\le k<m$ if and only if
+\begin{equation}\label{eq:T}
+  \sqrt{f(x+u)}\,\widetilde R(u)+\sqrt{f(x)}\,\widetilde S(u)\equiv0\pmod{u^m}.
+\end{equation}
+Put $t=x+u$, $R(x,t)=\sum_{j<J}x^j r_j(t)$, $S(x,t)=\sum_{j<J}x^j s_j(t)$, and
+\[
+  \sigma(x,u)=\sqrt{\frac{f(x+u)}{f(x)}}\in\FF(x)[[u]],\qquad \sigma_0=1.
+\]
+Then $\sigma$ is a unit of $\FF(x)[[u]]$. Multiplying \eqref{eq:T} by the constant unit $\sigma/\sqrt{f(x+u)}=1/\sqrt{f(x)}$ gives the equivalent condition $\sigma R(x,x+u)+S(x,x+u)\equiv0\pmod{u^m}$ in $\FF(x)[[u]]$.
+
+\begin{definition}
+A pair $(R,S)$ is of \emph{type O} if $\sigma R(x,x+u)+S(x,x+u)\equiv0\pmod{u^m}$ in $\FF(x)[[u]]$, and of \emph{type S} if $R(x,x+u)+\sigma S(x,x+u)\equiv0\pmod{u^m}$ in $\FF(x)[[u]]$. A right-kernel vector gives a pair of type O.
+\end{definition}
+
+Degree bounds are tracked separately: $\deg_x R<J_x$, $\deg_t R<K_R$, $\deg_x S<J_S$, $\deg_t S<K_S$. At the start, $J_x=J_S=J$ and $K_R=K_S=K$.
+
+\subsection{The orientation switch}
+
+\begin{lemma}[Orientation switch]\label{lem:switch}
+Work in $\FF(x)[[u]]$, with $\operatorname{char}\FF=0$ or $p>m$.
+\begin{enumerate}
+\item If $(R,S)$ is of type O, $R=f(x)R_1$ and $S=f(t)S_1$, then $(R_1,S_1)$ is of type S.
+\item If $(R,S)$ is of type S, $R=f(t)R_1$ and $S=f(x)S_1$, then $(R_1,S_1)$ is of type O.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), $S(x,x+u)=f(x+u)S_1(x,x+u)$, and $f(x+u)=f(x)\sigma^2$. Therefore
+\[
+\begin{split}
+  \sigma R(x,x+u)+S(x,x+u)&=\sigma f(x)R_1(x,x+u)+f(x)\sigma^2 S_1(x,x+u)\\
+  &=f(x)\,\sigma\,\bigl(R_1(x,x+u)+\sigma S_1(x,x+u)\bigr).
+\end{split}
+\]
+The factor $f(x)\sigma$ has constant term $f(x)\ne0$ in $\FF(x)$, so it is a unit of $\FF(x)[[u]]$. The left side is $\equiv0\pmod{u^m}$, hence $R_1(x,x+u)+\sigma S_1(x,x+u)\equiv0\pmod{u^m}$.
+
+For (2), $R(x,x+u)=f(x+u)R_1(x,x+u)=f(x)\sigma^2 R_1(x,x+u)$, so
+\[
+  R(x,x+u)+\sigma S(x,x+u)=f(x)\,\sigma\,\bigl(\sigma R_1(x,x+u)+S_1(x,x+u)\bigr).
+\]
+Again $f(x)\sigma$ is a unit, so $\sigma R_1+S_1\equiv0\pmod{u^m}$.
+
+No square root is evaluated at a root of $f$, and there is no division by $\sqrt{f(x)f(t)}$. The identities live in $\FF(x)[[u]]$, where $f(x)$ is invertible.
+\end{proof}
+
+Dividing by $f(x)$ lowers only the $x$-degree bound, by $d$. Dividing by $f(t)$ lowers only the $t$-degree bound, by $d$. After a first type O step that supplies $R=f(x)R_1$ and $S=f(t)S_1$, the bounds are $\deg_x R_1<J_x-d$, $\deg_t R_1<K_R$, $\deg_x S_1<J_S$, $\deg_t S_1<K_S-d$. After the following type S step, all four bounds have dropped by $d$. If a bound becomes nonpositive, that polynomial is zero.
+
+If one component is zero and the $t$-degree bound of the other is less than $m$, the other component is zero as well, because $\sigma$ is a unit and a polynomial in $u$ of degree less than $m$ that vanishes modulo $u^m$ is zero. In the type S case the vanishing is in the variable $u=t-x$.
+
+\subsection{The slice \texorpdfstring{$K=1$}{K=1}}
+
+\begin{proposition}\label{prop:k1}
+Let $K=1$, $m\ge2$, $1\le J\le m$, and $\operatorname{char}\FF=0$ or $p>m$. Let $f$ be monic and squarefree. Then the right kernel of $W(f;m,J,1)$ is zero, so $\rank W=2J$.
+\end{proposition}
+
+\begin{proof}
+Since $K=1$, the polynomials $R$ and $S$ do not depend on $t$. Type O says $\sigma R(x)+S(x)\equiv0\pmod{u^m}$ in $\FF(x)[[u]]$. The constant term gives $R+S=0$. The coefficient of $u$ gives $\sigma_1 R=0$, and $\sigma_1=f'/(2f)\ne0$ in $\FF(x)$. Hence $R=0$, and then $S=0$. The argument does not restrict to a branch point. It does not extend to $K\ge2$.
+\end{proof}
+
+\subsection{The sub-range \texorpdfstring{$2K\le m$}{2K<=m}}
+
+\begin{theorem}[Sub-range $2K\le m$]\label{thm:halfm}
+Let $\operatorname{char}\FF=0$ or $p>m$, let $f$ be squarefree, and let $J\ge1$ and $K\ge1$ with $2K\le m$. If $(R,S)$ is of type O with $\deg_t R<K$ and $\deg_t S<K$, then $R=S=0$. Hence the right kernel of $W(f;m,J,K)$ is zero and $\rank W(f;m,J,K)=2JK$.
+\end{theorem}
+
+\begin{proof}
+From $\sigma R(x,x+u)+S(x,x+u)\equiv0\pmod{u^m}$ we get $S^2-\sigma^2R^2\equiv0\pmod{u^m}$. Since $\sigma^2=f(x+u)/f(x)$,
+\begin{equation}\label{eq:sq}
+  G(x,u):=f(x)\,S(x,x+u)^2-f(x+u)\,R(x,x+u)^2
+\end{equation}
+is divisible by $u^m$ in $\FF[x,u]$.
+
+Suppose $R\not\equiv0$, and let $\alpha$ be a root of $f$ in an algebraic closure. Substitute $x=\alpha+X$ and $u=zX$, and write $\widetilde R(X,z)=R(\alpha+X,\alpha+X+zX)$, $\widetilde S(X,z)=S(\alpha+X,\alpha+X+zX)$. Let $M$ be the largest integer with $X^M\mid\widetilde R$. It is finite, since $\widetilde R\equiv0$ would make $R$ vanish for all $x\ne\alpha$ and all $t$. Write $\widetilde R=X^MP^*(X,z)$ and $P(z)=P^*(0,z)\ne0$. The variable $z$ enters only through $t=\alpha+X(1+z)$, so $\deg P\le K-1$. If $S\not\equiv0$, define $M_S$ and $Q(z)\ne0$ in the same way, with $\deg Q\le K-1$; if $S\equiv0$, put $M_S=\infty$.
+
+Since $f(\alpha+w)=wf'(\alpha)+O(w^2)$, we have $f(\alpha+X)=XA(X)$ with $A(0)=f'(\alpha)\ne0$, and $f(\alpha+X(1+z))=X(1+z)B(X,z)$ with $B(0,z)=f'(\alpha)$. Substituting into \eqref{eq:sq} and using $u^m=z^mX^m$ gives
+\[
+  X^{1+2M_S}A\,Q^{*2}-X^{1+2M}(1+z)B\,P^{*2}=X^mz^m\,\widetilde H.
+\]
+Let $\mu=\min(M,M_S)$ and $\delta=1+2\mu$. The left side is divisible by $X^m$, so $\delta\ge m$. Dividing by $X^m$, the coefficient $L_\delta(z)$ of $X^\delta$ is divisible by $z^m$.
+
+If $M<M_S$, then $L_\delta=-(1+z)f'(\alpha)P^2$, so $z^{\lceil m/2\rceil}\mid P$. But $\deg P\le K-1\le m/2-1<\lceil m/2\rceil$, so $P=0$, a contradiction. If $M_S<M$, then $L_\delta=f'(\alpha)Q^2$, and the same argument gives $Q=0$, a contradiction.
+
+If $M=M_S$, then $z^m\mid Q^2-(1+z)P^2$. This polynomial has degree at most $\max(2K-2,2K-1)=2K-1<2K\le m$, so it is zero and $Q^2=(1+z)P^2$. In $\overline\FF[z]$ the prime $1+z$ divides $Q$. Writing $Q=(1+z)Q_1$ gives $(1+z)Q_1^2=P^2$, so $1+z$ divides $P$. Repeating, $1+z$ divides $P$ and $Q$ to arbitrary order, so $P=Q=0$, a contradiction.
+
+Hence $R\equiv0$. Type O then gives $S(x,x+u)\equiv0\pmod{u^m}$, and $\deg_uS<K\le m/2<m$, so $S=0$. If instead $R\equiv0$ and $S\not\equiv0$, the leading coefficient is $f'(\alpha)Q^2$, and $z^m\mid Q^2$ gives $Q=0$, a contradiction.
+
+The argument never divides by a binomial coefficient $\binom{1/2}{k}$ and never uses $\deg_xR$, so it holds for every $J\ge1$.
+\end{proof}
+
+At the boundary $m=2K-1$ the same substitution reaches $z^m\mid Q^2-(1+z)P^2$, but now the degree bound $2K-1$ equals $m$, so $Q^2-(1+z)P^2=cz^m$ is possible. The local problem $\sqrt{1+z}\,P+Q\equiv0\pmod{z^m}$ with $\deg P,\deg Q\le K-1$ does have nonzero solutions when $m=2K-1$, for example $P=-\tfrac43-\tfrac13z$, $Q=\tfrac43+z$ at $m=3$, $K=2$. A local solution is not a kernel vector, but the blow-up alone does not exclude it. Theorem~\ref{thm:boundedj} below settles the boundary $m=2K-1$ and part of $m/2<K<m$ for $J\le d(\lceil(m-1)/2\rceil-s+1)$, while larger $J\le m$ outside that bound remains open.
+
+
+\subsection{A bounded-\texorpdfstring{$J$}{J} part of the upper half}
+
+\begin{theorem}[Bounded $J$ in the upper half]\label{thm:boundedj}
+Let $f$ be squarefree of odd degree $d=2g+1$, and let $m/2<K<m$. Put $s=2K-m$ and $\mu_0=\lceil(m-1)/2\rceil$, and assume $s\le\mu_0$. Assume $\operatorname{char}\FF=0$ or $p>d+2m-4$. Let
+\[
+  B(d,m,K)=d(\mu_0-s+1).
+\]
+If $1\le J\le B(d,m,K)$, then the right kernel of $W(f;m,J,K)$ is zero, so $\rank W(f;m,J,K)=2JK$.
+\end{theorem}
+
+\begin{proof}
+Let $(R,S)$ be of type O with $\deg_t R<K$, $\deg_t S<K$ and $\deg_x R<J$. If $R=0$, then $S(x,x+u)\equiv0\pmod{u^m}$ and $\deg_u S<K<m$, so $S=0$.
+
+Assume $R\not\equiv0$, and let $a=\ord_u R(x,x+u)$. If $a\ge s$, then $u^a$ divides $R(x,x+u)$. Since $\sigma$ is a unit, $u^a$ also divides $S(x,x+u)$. Dividing by $u^a$ gives a type O pair of order $m-a$ with $t$-degrees less than $K-a$, and $2(K-a)\le m-a$. Theorem~\ref{thm:halfm} gives that the reduced pair is zero. So $a\le s-1$.
+
+Let $\alpha$ be a root of $f$, and let $M$ be the order in $X$ of $R(\alpha+X,\alpha+X+zX)$ after the substitution $x=\alpha+X$, $u=zX$. The squared congruence and the blow-up of Theorem~\ref{thm:halfm} give $M\ge\mu_0$: the leading coefficient cannot cancel when the two $X$-orders agree, because $Q^2=(1+z)P^2$ would make $1+z$ a square. Hence $(x-\alpha)^{\max(\mu_0-i,0)}$ divides $R_i(x)$, where $R(x,x+u)=\sum_i R_i(x)u^i$.
+
+Let $D=\max_i(\deg R_i+i)$. Since $a\le s-1\le\mu_0-1$,
+\[
+  D\ge d(\mu_0-a)+a\ge d\mu_0-(s-1)(d-1).
+\]
+
+At $x=\infty$, $c_n(x)=\binom{d/2}{n}x^{-n}+O(x^{-n-1})$ whenever $\binom{d/2}{n}\ne0$. The hypothesis $p>d+2m-4$, or characteristic $0$, ensures this for every $n<m$. The leading coefficients $v_i$ of weighted degree $D$ therefore satisfy the binomial Hankel conditions for $(1+z)^{d/2}$.
+
+Let $\Phi(z)=\sum_i v_i z^i\ne0$. The $x$-degree of the weighted-degree-$D$ part is $D-q$, where $q=\ord_{z=-1}\Phi$, because $u/x=t/x-1$. Lower terms cannot cancel that homogeneous part, so $\deg_x R\ge D-q$.
+
+If $q\ge s$, write $\Phi=(1+z)^s\Phi_1$. Then $\Phi_1$ has degree at most $m-K-1$ and satisfies $m-K$ consecutive vanishing conditions for $(1+z)^{d/2+s}$. The matrix of those conditions is $\bigl(\binom{\beta}{K+a-j}\bigr)$ with $\beta=d/2+s$. Its determinant equals
+\[
+  \Biggl(\prod_{i=0}^{N-1}\frac{i!}{(K+i)!}\Biggr)\prod_{t=-(N-1)}^{K-1}(\beta-t)^{e(N,K,t)},
+\]
+where $N=m-K$ and $e(N,K,t)=\min(N,K,N+t,K-t)$ on that range of $t$. This evaluation follows by induction from the Desnanot--Jacobi identity, whose minors stay inside the same family, together with the base case $N=1$. After substituting $\beta=d/2+2K-m$, every odd prime factor of the numerator is at most $d+2K-2$, and the denominator is not divisible by an odd prime $p>m$. Since $p>d+2m-4\ge d+2K-2$, the determinant is nonzero. Hence $q\le s-1$.
+
+Therefore
+\[
+  \deg_x R\ge D-(s-1)\ge d(\mu_0-s+1)=B(d,m,K).
+\]
+If $J\le B(d,m,K)$, this contradicts $\deg_x R<J$. Hence $R=S=0$.
+\end{proof}
+
+The hypothesis $p>d+2m-4$ is stronger than $p>d+2K-2$ when $K<m-1$. The weaker bound keeps the cap determinant nonzero, but it does not keep every leading coefficient $\binom{d/2}{n}$ nonzero for $n<m$. For example, $d=3$, $m=12$, $K=7$, $n=11$ and $p=17$ satisfy $p>d+2K-2=15$, while $\binom{3/2}{11}\equiv0\pmod{17}$.
+
+If $s>\mu_0$, the same count gives no positive lower bound on $\deg_x R$, and the argument does not apply. If $s\le\mu_0$ but $B(d,m,K)<m$, the range $B<J\le m$ is not covered.
+
+\begin{remark}[The $\mathbb{F}_5$ examples, and the range of $J$]\label{rem:f5}
+The bound $p>m$ is enough for Theorem~\ref{thm:halfm}. It is not the bound used in Theorem~\ref{thm:boundedj}.
+
+Two explicit pairs over $\mathbb{F}_5$ have been proposed as sharpness examples for $m/2<K<m$. Both lie outside $J\le m$, and neither is a characteristic-$5$ drop inside that range.
+
+For $f=x^3+1$ at $(m,J,K)=(3,5,2)$, the matrix $W$ over $\mathbb{F}_5$ has rank $19$ and nullity $1$, against $2JK=20$ and $\gen=20$. The same rank occurs at $p=7$, $11$ and $101$. The polynomials printed in the source note, $R=t(x^3+4)+2x$ and $S=4t+x^4+2x$, satisfy $f(x)S^2-f(t)R^2\equiv0\pmod{(t-x)^3}$, but they satisfy the opposite orientation $-\sigma R+S\equiv0\pmod{u^3}$, not type O, and they are not in the kernel of $W$. Changing the sign of $R$ gives a type O kernel vector.
+
+For $f=x^3+x+1$ at $(m,J,K)=(3,6,2)$, the matrix over $\mathbb{F}_5$ has rank $23$ and nullity $1$, against $2JK=24$ and $\gen=23$. The rank equals $\gen$, so the nullity is forced by $\rank W\le\gen$. The same rank occurs at $p=7$, $11$ and $101$. The printed pair again satisfies the squared congruence and the opposite orientation, not type O.
+
+On the checked grid with $1\le J\le m$, $m/2<K<m$ and $m<p\le d+2K-2$, including the cases where $p=d+2K-2$ is prime, every tested squarefree curve had full column rank. These checks do not prove the upper half, and they do not show that $p>d+2K-2$ is necessary for $J\le m$.
+
+For $J>m$ and $2K>m$, full column rank can fail for a separate reason: $\gen(g,m,J,K)-2JK$ has leading term $(m-2K)J$, so $\gen<2JK$ for large $J$, and $\rank W\le\gen$.
+\end{remark}
+
+\subsection{The \texorpdfstring{$K<m$}{K<m} computational law, and gap G1}
+
+\begin{law}[$K<m$ rule]\label{law:kltm}
+Let $g\ge1$, $m\ge2$, $1\le J\le m$ and $1\le K<m$. Let $f$ be monic and squarefree of degree $d=2g+1$ over $\mathbb{Q}$ or $\Fp$ with $p>m$. Then $\rank W(f;m,J,K)=2JK$.
+\end{law}
+
+This is \textbf{not claimed as proved} for the whole range $m/2<K<m$ and $1\le J\le m$. For $2K\le m$ it is Theorem~\ref{thm:halfm}. For the bounded-$J$ part of the upper half it is Theorem~\ref{thm:boundedj}. The intended statement is uniform in $f$ and needs no hypothesis $\gcd(f',f'')=1$. The case $p=m$ is left outside the statement: checks at $p=m$ are verification only. The slice $K=1$ is Proposition~\ref{prop:k1}, and the case $J=1$ follows from Lemma~\ref{lem:j1kernel} for every $K\ge1$.
+
+The proposed proof runs as follows, and it is conditional. Suppose one knew, for type O with the $t$-degree bound less than $m$ and $J_x\le m$, that $f(x)\mid R(x,t)$ and $f(t)\mid S(x,t)$, and the swapped divisibilities for type S. Call this root-evaluation statement Lemma~2. Then Lemma~\ref{lem:switch} would alternate the orientations, the four degree bounds would drop by $d\ge3$ after each full cycle, and after finitely many steps one component would vanish, hence both. That descent is conditional on Lemma~2. It is not a completed proof.
+
+An earlier form of the root evaluation claimed $f(t)\mid r_j$ for every $j$. That does not follow when $J>d$: the condition $R(\alpha,t)=0$ at the $d$ roots constrains the $J$ polynomials $r_j$ only through $d$ combinations. The correct conclusion of a successful evaluation would be $f(x)\mid R(x,t)$.
+
+\textbf{Gap G1.} The restriction of the type O expression to a root $x=\alpha$ of $f$ is not justified. At $x=\alpha$, $\sqrt{f(\alpha+u)}$ is a Puiseux series, not a power series, and the quotient in a factorization by $(t-x)^m$ need not be regular at the branch point.
+
+The intermediate claim $(t-\alpha)^m\mid R(\alpha,t)$ is false without $K<m$.
+\begin{itemize}
+\item For $m=2$, $K=2=m$, $f=x^3-x$ and $\alpha=0$, the pair $R=t-x$, $S=x-t$ is a right-kernel vector, hence of type O, but $R(0,t)=t$ has order $1<2$.
+\item For $m=3$, $K=3=m$, the pair $R=-(t-x)^2$, $S=(t-x)^2$ is a right-kernel vector, and $R(0,t)=-t^2$ has order $2<3$.
+\end{itemize}
+Both examples have $K=m$, so they do not contradict Law~\ref{law:kltm}. They show that any repair must use $K<m$.
+
+What the smooth curve does give is weaker. On $C\times C$ let $F=y_2 R(x_1,x_2)+y_1 S(x_1,x_2)$. If the kernel condition yields $F\in\mathcal I_\Delta^m$, restriction to the fiber $\{(\alpha,0)\}\times C$ is valid. At a branch point, $y$ is a uniformizer and $v_y(x-\alpha)=2$. Restricting to $y_1=0$ gives $y_2 R(\alpha,x_2)\in(y_2^m)$, hence
+\[
+  \ord_{t=\alpha}R(\alpha,t)\ge\Bigl\lceil\frac{m-1}{2}\Bigr\rceil.
+\]
+This is about half the order that Lemma~2 uses, and it does not give $R(\alpha,t)=0$ from $\deg_t R<K<m$. For example, at $m=5$ and $K=4$ the half-order is $2$, while $\deg_t R$ may be $3$. The statement is conditional on $F\in\mathcal I_\Delta^m$; it describes what this route can deliver.
+
+Two further partial facts hold, and neither closes G1. Clearing the order-$k$ coefficient gives $R(\alpha,\alpha)=0$, that is $(t-\alpha)\mid R(\alpha,t)$, not order $m$. The constants $c_k$ in that clearing can vanish modulo $p$ for $m<p\le2m-3$: for example $c_4=-15$ and $c_5=105$. A prolongation that divides by $c_k$ would not cover that range. No such division is used in Lemma~\ref{lem:switch}. Separately, if $(R,S)$ is of type O and $\deg_t S<K<m$, then $\pi_k=[u^k](\sigma R(x,x+u))$ is a polynomial in $x$ for $k<K$, and $\pi_k=0$ for $K\le k<m$, with $\deg_x\pi_k\le J+K-k-2$ for $k<K$. This reformulation has not been turned into a proof that $f(x)\mid R$.
+
+\section{The \texorpdfstring{$K\ge m$}{K>=m} staircase}\label{sec:staircase}
+
+\begin{law}[Generic staircase]\label{law:stair}
+Let $1\le J<m$ and $K\ge m$, and let $f$ be monic and squarefree of degree $d=2g+1$. For generic $f$,
+\[
+  \rank_{\mathrm{gen}}W(f;m,J,K)=\min\bigl(2JK,\gen(g,m,J,K)-E(g,m,L)\bigr),\qquad L=J+K-1.
+\]
+\end{law}
+
+For $J=1$ this is Theorem~\ref{thm:j1}, for every squarefree $f$. For $J\ge2$ and $m\ge3$ the law is verified by exact computation and is \textbf{not proved by hand}. It is a statement about the generic rank. Special curves can fall below it when $K\ge m$.
+
+Equivalently, the two ranges of the small-$K$ picture may be written
+\[
+  \rank_{\mathrm{gen}}W(f;m,J,K)=
+  \begin{cases}
+    2JK, & K<m,\\[2pt]
+    \min\bigl(2JK,\gen(g,m,J,K)-E(g,m,L)\bigr), & K\ge m,
+  \end{cases}
+\]
+for $1\le J<m$, with the first line the content of Law~\ref{law:kltm} and the second line the content of Law~\ref{law:stair}. For $J\ge2$, Theorems~\ref{thm:halfm} and~\ref{thm:boundedj} prove the first line across $2K\le m$ and the bounded-$J$ part of $m/2<K<m$, while the remaining $J\ge2$ ranges of the first line and the entire $J\ge2$ second line remain computational laws.
+
+\subsection{Partial progress on the extra relations}
+
+No explicit independent list of all $E(g,m,L)$ extra left-kernel relations was obtained for general $(g,m,J,K)$. The following congruence matches the first-layer count, but it does not yet produce the relation vectors:
+\[
+  P_k\equiv\sum_{n<t}\binom{k}{n}2^n f^n H_{k-n}S_n\pmod{f^t},\qquad k\ge t.
+\]
+For $t=2$ this lets one recover $S_0\bmod f^2$ and $S_1\bmod f$ from rungs $k=2,3$, when those rungs exist, because
+\[
+  \alpha_k=\frac{2kH_{k-1}}{H_k}\equiv\frac{4k}{(1-2k)f'}\pmod f
+\]
+and $\alpha_k-\alpha_l$ is nonzero modulo $f$ for $k\ne l$ when the constants are invertible. This was checked on one curve by exact division. It is a reconstruction statement, not an independence proof. A canonical solve of $\mu W=0$ returns the zero row combination, because the compatibility functional is zero on the column space. The nonzero left-kernel vectors have to come from explicit reconstruction formulas, which were not written down for the later layers.
+
+Later-layer counts remain candidate counts. For even $m$, if $S_1$ were determined modulo $f^{t-1}$ and the top $t+1$ coefficients of $S_1$ were pinned, the compatibility count would be $(t-1)d+t+2-L$, whose threshold is $L_{\min}-(d-2)$. That matches the second even threshold $L_{\min}-(2g-1)$, since $d-2=2g-1$. The determination, the weight $2$, and independence are not proved.
+
+\subsection{The step \texorpdfstring{$2g-2$}{2g-2} and the even/odd weights}
+
+These are read off Definition~\ref{def:E}. They are not derived from a relation basis.
+\begin{itemize}
+\item Even $m=2t$: a threshold $L_{\min}$ of weight $1$, then thresholds $L_{\min}-(2g-1)-(i-1)(2g-2)$ of weight $2$.
+\item Odd $m=2t+1$: thresholds $L_{\min}-i(2g-2)$ of weight $2$.
+\end{itemize}
+Thus the first even gap is $2g-1=d-2$, and every later gap is $2g-2=d-3$. All odd gaps are $2g-2$. This arithmetic was checked for $g\in\{1,\dots,11\}$ and $m\in\{2,\dots,15\}$, in $9317$ checks with no failure. The check is arithmetic of the definition, not a derivation from a basis.
+
+A structural reading, which is a sketch and not a proof, compares two sources of information about the $S_k$: the finite branch points, which determine $S_k$ modulo a power of $f$, and $\infty$, which pins the top coefficients. For even $m$ the first layer is $S_0$, whose top $t$ coefficients are pinned at $\infty$ and which is determined modulo $f^t$, giving the weight-$1$ threshold $\max(0,L_{\min}-L)$. Each later layer involves a pair and contributes weight $2$. For odd $m$ the first active layer already has weight $2$.
+
+\subsection{Special curves}
+
+The $K\ge m$ branch is generic. On the checked grids, $x^d+1$ falls below the generic law in recorded instances, and never when $K<m$. When $J=1$, Theorem~\ref{thm:j1} rules out such drops for every squarefree $f$.
+
+Rank is lower semicontinuous in the coefficients of $f$, so one squarefree curve\linebreak[0] attaining $\min(2JK,\allowbreak \gen-E)$ would give the generic lower bound, provided the upper bound $\rank\le\gen-E$ holds for generic~$f$. Neither the uniform upper bound beyond the first layer, nor a hand proof that one curve attains the bound, is complete for $J\ge2$, $m\ge3$.
+
+\begin{conjecture}[Refined form for $K\ge K_{\min}$]\label{conj:refined}
+For every $g\ge1$, $m\ge2$, $1\le J<m$ and every $K\ge K_{\min}(g,m,J)$, the generic rank of $W(f;m,J,K)$ equals $\min\bigl(2JK,\gen(g,m,J,K)\bigr)$.
+\end{conjecture}
+
+The conjecture is proved for $J=1$ and, for $J=m-1$, $m\ge3$, when $K\ge\max(2d,(m-2)d)$ by Theorem~\ref{thm:A}. For $K\ge K_{\min}$ and $K\ge m$, Law~\ref{law:stair} reduces to this statement, because $E=0$ for $L\ge L_{\min}$. The exact law itself, for $m\le K<K_{\min}$, is verified on the ranges of Section~\ref{sec:counts} but is not claimed as proved. The range $K<m$ is Law~\ref{law:kltm}. Its sub-range $2K\le m$ is Theorem~\ref{thm:halfm}, and a bounded-$J$ part of $m/2<K<m$ is Theorem~\ref{thm:boundedj}. The rest of the hand proof is open at G1.
+
+\section{The obstruction for \texorpdfstring{$m-J\ge2$}{m-J>=2}}\label{sec:pillar3}
+
+For $f(x)=x^5+x$ at $(g,m,J)=(2,5,3)$, so $m-J=2$, the matrix $W$ has a rank drop of exactly $4$ below $\gen$ over $\mathbb{F}_{23}$ at every tested $K\ge K_{\mathrm{cross}}=26$. The drop does not depend on $K$. Over $\mathbb{F}_{19}$, $\mathbb{F}_{29}$ and $\mathbb{F}_{31}$ the drop is $0$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$K$ & $\gen$ & $\rank$ mod $23$ & drop & drop mod $19,29,31$ \\
+\midrule
+$26$ & $156$ & $152$ & $4$ & $0$ \\
+$28$ & $166$ & $162$ & $4$ & $0$ \\
+$30$ & $176$ & $172$ & $4$ & $0$ \\
+$35$ & $201$ & $197$ & $4$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The drop is accounted for by the local Pad\'e-flatness theorem of \cite{Hudson2026}, with $\alpha=m-1-J=1$ and codimension $2J-m=1$. The common zero locus of the $2\times2$ minors of
+\[
+  \begin{pmatrix} c_1 & c_2 & c_3 \\ c_2 & c_3 & c_4 \end{pmatrix},
+\]
+where $\sqrt{f(X+t)}=\sum c_k t^k$, is
+\[
+  X^4+7=(X-2)(X+2)(X^2+4)\pmod{23}.
+\]
+This is a $\mathbb{Z}/4\mathbb{Z}$ orbit $\{2,-2,2i,-2i\}$: two points in $\mathbb{F}_{23}$, namely $2$ and $21$, and a conjugate pair in $\mathbb{F}_{23^2}$. Its four points match the drop of $4$.
+
+Thus for $m-J\ge2$ the remaining rungs form a coupled differential system, and even $x^d+x$ meets the flatness locus at moderate primes. A uniform falling-factorial minor in the style of Theorem~A cannot exist for $m-J\ge2$ unless it degenerates on this locus. One curve at one prime does not rule out every possible uniform minor. The source record presents this pillar as a structural statement together with the exact computation above, and refers the flatness mechanism to the local Pad\'e-flatness theorem of \cite{Hudson2026}. It does not contain a separate written proof of a general $m-J\ge2$ theorem, and none is claimed here beyond that recorded obstruction.
+
+\section{Exact computational counts}\label{sec:counts}
+
+All counts below are copied from the recorded result files. They are exact algebra. They support the computational laws and do not prove them. Bucket counts that overlap are reported per bucket.
+
+\subsection{Theorem A checks}
+\begin{itemize}
+\item Symbolic identities, degrees $d\in\{3,5\}$, $J\in\{2,3,4\}$: the Leibniz identity \eqref{eq:leibniz}, the Step~3 exponent, Step~4(b) with the minus sign, and Step~4(c) each passed $6/6$. With the opposite sign in Step~4(b), a low rung is nonzero in $6/6$ cases.
+\item Theorem~A on random curves with $\gcd(f',f'')=1$: $160/160$, over $g\in\{1,\dots,4\}$, $m\in\{3,\dots,7\}$, $J=m-1$, $K=\max(2d,(m-2)d)$.
+\item The exact formula $\gen-(r-2)$ at $(m,J)=(3,2)$: $34/34$.
+\item The label ``$\gcd(f,f'')=1$ not needed'', on $f=x^5+x^3+x$: $9/9$. As noted above, this curve does not test $\gcd(f',f'')=1$.
+\item Scope at $m=2$, $J=1$: $3/3$, with ranks $12,20,28$ against $\gen=14,24,34$ at $g=1,2,3$, $p=101$, $K=2d$.
+\item Sharpness at $g=2$, $m=4$: threshold $7$. At $p=7$, full rank in $0/5$; at $p=11$, full rank in $5/5$.
+\end{itemize}
+
+\subsection{Small-\texorpdfstring{$K$}{K} sweeps carried over from the earlier foundation}
+\begin{itemize}
+\item Sweep with $g\in\{1,\dots,4\}$, $m\in\{2,\dots,10\}$, $J\in\{1,\dots,m-1\}$, $K=1,\dots,\max(1,K_{\min})+3$: $4300/4300$ cells match the law, with $0$ mismatches and $0$ curve- or prime-dependent cells. There are $111$ cells with positive deficit, and none of them has $K<m$. The grid has $1140$ cells with $K<m$, all of full column rank. The sweep used only $p\in\{1000003,1000000007\}$ and one random squarefree curve per prime, with no small primes, no special curves, and no $g\ge5$.
+\item The five odd-$m$ cells that violate the old odd-$m$ bound all have $m=3$ and $K<m$, and all have full column rank: $5/5$ match the law.
+\item Pilot deficit cells: $22/22$ match the law, and the recomputation agrees with the pilot ranks in $22/22$. The old first-layer count underpredicts on $8/22$, all with $m\ge8$.
+\item Full column rank for $K<m$ on the special curves $x^d+x$, $x^d+1$ and split curves: $2520/2520$.
+\item A wider independent grid, $3570$ cells with $g\le5$, primes near and below the threshold, and the special curves split, $x^d+1$, $x^d+x$, $x^d+x^3+1$: the generic rank matched the law on $3570/3570$ cells. The curve $x^d+1$ fell below the generic law in $619$ curve/prime instances, $103$ of them at $K\ge K_{\min}$. The curve $x^d+x^3+1$ fell below in $12$ instances. None of these drops occurred when $K<m$.
+\item Full column rank for $K<m$, $g\in\{1,\dots,3\}$, $m\in\{2,\dots,8\}$, $J\in\{1,\dots,m\}$, $K\in\{1,\dots,m-1\}$: $J<m$: $11099/11099$; $J=m$: $2339/2339$; the subset $J>d$: $3317/3317$; failures $0$.
+\item For $K\ge m$, $2152$ cells with $g\in\{1,\dots,4\}$, $m\in\{2,\dots,9\}$, $J\in\{1,\dots,m-1\}$, $K=m,\dots,K_{\min}+1$: $\rank\le\gen-E$ on $2152/2152$, and the generic rank equals the law on $2152/2152$. The curve $x^d+x$ equals the law on $4304/4304$ instances. The curve $x^d+1$ fell below the law in $362$ instances.
+\item Extra left-kernel dimension on $12$ selected cells: at least $E$ on $12/12$, and equal to $E$ on $9/12$. The three cells with extra dimension larger than $E$ are $(2,6,5,11)$ ($4$ versus $3$), $(1,6,5,7)$ ($2$ versus $1$) and $(2,7,6,12)$ ($5$ versus $4$). In all three the column count binds, so the left nullity exceeds the number of rows minus $(\gen-E)$. On all $9$ cells where the row bound binds, the extra dimension equals $E$.
+\item Translation, jet and norm identities: $6/6$, $6/6$ and $1/1$.
+\end{itemize}
+
+At $(4,8,7,22)$ a December~23 report of rank $298$ does not reproduce. That computation used $p=43$ and $f_9=x^9+x^5+7x^4+5x^3+3x^2+2x+1$, and $f_9$ is not squarefree modulo $43$. For squarefree curves the rank is $306$, with $L=28$, $L_{\min}=40$, $E=22$, $2JK=308$, $\gen=328$ and $\gen-E=306$. This cell is not used as evidence here.
+
+\subsection{Repair checks for the orientation switch and gap G1}
+From the repair result file:
+\begin{itemize}
+\item Orientation-switch identities: $36/36$.
+\item Both order-$m$ counterexamples were confirmed.
+\item The half-order comparison $\lceil(m-1)/2\rceil<m$ holds for $m=2,\dots,7$.
+\item Rank buckets, each reported separately because the buckets overlap: $\mathbb{Q}$ via a large prime, $420/420$; $m<p\le2m-3$, $322/322$; $p=m$, $150/150$; $J>d$, $254/254$; $J=m$, $90/90$; failures $0$. These five bucket counts add to $1236$. That sum counts bucket entries, not distinct cases, because $J=m$ and part of $J>d$ are counted again from the large-prime runs.
+\end{itemize}
+The $p=m$ bucket is verification only and is not part of the stated range $p>m$.
+
+\subsection{Checks for the \texorpdfstring{$J=1$}{J=1} staircase}
+From the $K\ge m$ result file:
+\begin{itemize}
+\item The two reconstruction identities \eqref{eq:recon} were expanded to zero with symbolic coefficients, for $d=3,5,7$.
+\item Slack grid $g=1,\dots,29$, $m=2,\dots,39$, $K$ from $m$ through $L_{\min}+m+4$: $358701$ cells, $0$ negative slacks, equality in $29$ cells.
+\item $J=1$ ranks: $420/420$ cells, $p=101$ and $p=1009$, $g=1,\dots,5$, $m=2,\dots,8$, $K=m,\dots,m+5$, all with $\rank=2K$.
+\item Explicit $m=2$ basis: $50/50$ cells, $g=1,\dots,5$, $K=2,\dots,d+4$, $p=1009$.
+\item Random squarefree curves: $840/840$ cells match the predicted generic rank, $g=1,\dots,4$, $m=2,\dots,7$, $1\le J<m$, $K=m,\dots,m+4$, $p=101$ and $p=1009$.
+\item The curve $x^d+1$, when squarefree modulo $p$: $840$ cells, of which $20$ dropped below the generic prediction and $0$ rose above it. Example: $p=101$, $g=1$, $m=3$, $J=2$, $K=5$, rank $19$, prediction $20$.
+\item Step arithmetic of Definition~\ref{def:E}: $9317$ checks, $0$ failures.
+\end{itemize}
+
+
+\subsection{Checks for the upper half \texorpdfstring{$m/2<K<m$}{m/2<K<m}}
+From the upper-half result file:
+\begin{itemize}
+\item $f=x^3+1$ over $\mathbb{F}_5$ at $(m,J,K)=(3,5,2)$: rank $19$, nullity $1$, columns $20$, $\gen=20$. The same rank occurs at $p=7,11,101$.
+\item $f=x^3+x+1$ over $\mathbb{F}_5$ at $(m,J,K)=(3,6,2)$: rank $23$, nullity $1$, columns $24$, $\gen=23$. The same rank occurs at $p=7,11,101$.
+\item For $p>d+2K-2$ and $J\le m$: $2209/2209$ cells have full column rank, with $0$ drops. The grid has $d\in\{3,5,7\}$, $m\in\{3,\dots,8\}$, upper-half $K$, and $J$ up to $m$.
+\item For $m<p\le d+2K-2$ and $J\le m$: $2114/2114$ cells have full column rank, with $0$ drops. Where $d+2K-2$ is prime and $p=d+2K-2$, $728$ checks had $0$ drops.
+\item For $p>d+2K-2$ and $m<J\le15$: $3161$ cells, of which $974$ have nonzero right kernel. In $768$ of those, the rank equals $\min(2JK,\gen)$. In $206$, the rank is below $\min(2JK,\gen)$, and $J>m$.
+\end{itemize}
+
+\section{Conclusion}\label{sec:concl}
+
+Proved by hand in this paper: Theorem~\ref{thm:A} for $J=m-1$, $m\ge3$; the $J=1$ staircase theorem for $K\ge m$ and every squarefree $f$ in characteristic not $2$, including every $m=2$ cell with $1\le J<m$; the explicit left-kernel basis for $m=2$, $J=1$, and $\operatorname{char}\FF\nmid 2d$; the slice $K=1$; the orientation switch in $\FF(x)[[u]]$; the sub-range $2K\le m$ of the rule $\rank W=2JK$, for every $J\ge1$ and every squarefree $f$ (Theorem~\ref{thm:halfm}); and the bounded-$J$ part of $m/2<K<m$ in Theorem~\ref{thm:boundedj}, under $2K-m\le\lceil(m-1)/2\rceil$, $J\le B(d,m,K)$ and $\operatorname{char}=0$ or $p>d+2m-4$. The $m-J\ge2$ Pad\'e-flatness obstruction is recorded as an exact computation explained by the local Pad\'e-flatness theorem of the companion paper.
+
+Not proved: Law~\ref{law:kltm} on the part of $m/2<K<m$, $1\le J\le m$, that is not covered by Theorem~\ref{thm:boundedj}, including the boundary $m=2K-1$ when that boundary is outside the bounded-$J$ range. The hand proof is open at the root-evaluation gap G1. For $J>m$ and $2K>m$, $\rank W=2JK$ fails for large $J$, because $\rank W\le\gen<2JK$; and Law~\ref{law:stair}, the generic staircase for $J\ge2$, $m\ge3$ and $K\ge m$. For the staircase, an explicit independent list of the $E(g,m,L)$ extra relations, a derivation of the step $2g-2$ and the even/odd weights from such a list, and generic completeness remain open. The modulo-$f^t$ congruence and the $t=2$ ratios are partial reconstruction only. Special curves such as $x^d+1$ can drop below the generic staircase when $K\ge m$, and they are kept separate from the generic statement.
+
+
+\begin{thebibliography}{9}
+\bibitem{Stepanov1969} S.~A.~Stepanov, \emph{On the number of points of a hyperelliptic curve over a finite prime field}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{33} (1969), no.~5, 1171--1181; English transl., Math. USSR-Izv. \textbf{3} (1969), no.~5, 1103--1114.
+\bibitem{Stepanov1970} S.~A.~Stepanov, \emph{Elementary method in the theory of congruences for a prime modulus}, Acta Arith. \textbf{17} (1970), no.~3, 231--247.
+\bibitem{Bombieri1973} E.~Bombieri, \emph{Counting points on curves over finite fields (d'apr\`es S.~A.~Stepanov)}, S\'eminaire Bourbaki, vol.~1972/73, expos\'es 418--435, Exp. No.~430, Lecture Notes in Math., vol.~383, Springer, Berlin, 1974, pp.~234--241.
+\bibitem{Schmidt1976} W.~M.~Schmidt, \emph{Equations over Finite Fields: An Elementary Approach}, Lecture Notes in Math., vol.~536, Springer, Berlin, 1976.
+\bibitem{Hudson2026} D.~Hudson, \emph{Exact rank questions for Stepanov's auxiliary-polynomial matrix for hyperelliptic curves: universal Weierstrass redundancies, local-flatness shortfall ladders, and a multi-prime verification, with protocol fixed in advance, in genus $2$--$7$}, companion paper, submitted to \emph{Finite Fields and Their Applications}, 2026. \url{https://github.com/RaccoonStampede/stepanov-hyperelliptic-exact-rank}.
+\end{thebibliography}
+
+\end{document}

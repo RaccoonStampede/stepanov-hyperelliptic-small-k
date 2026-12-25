@@ -1,0 +1,1302 @@
+{
+  "note": "Exact verification only. Not a hand proof.",
+  "f5": {
+    "x3_plus_1": {
+      "cell": {
+        "m": 3,
+        "J": 5,
+        "K": 2,
+        "p": 5,
+        "d": 3
+      },
+      "J4_rank": 16,
+      "J4_nullity": 0,
+      "rank": 19,
+      "nullity": 1,
+      "columns": 20,
+      "gen": 20,
+      "note5_squared_congruence": true,
+      "note5_type_O": false,
+      "note5_opposite_orientation": true,
+      "note5_in_kernel_of_W": false,
+      "note5_with_R_sign_flipped_in_kernel": true,
+      "note5_with_R_sign_flipped_type_O": true,
+      "readme_polynomials_equal_note5_mod_5": true,
+      "kernel_vector_R": "4*t*x**3 + t + 3*x",
+      "kernel_vector_S": "4*t + x**4 + 2*x",
+      "same_cell_other_primes": {
+        "7": {
+          "rank": 19,
+          "nullity": 1,
+          "squarefree": true
+        },
+        "11": {
+          "rank": 19,
+          "nullity": 1,
+          "squarefree": true
+        },
+        "101": {
+          "rank": 19,
+          "nullity": 1,
+          "squarefree": true
+        }
+      },
+      "J_greater_than_m": true
+    },
+    "x3_plus_x_plus_1": {
+      "cell": {
+        "m": 3,
+        "J": 6,
+        "K": 2,
+        "p": 5,
+        "d": 3
+      },
+      "J5_rank": 20,
+      "J5_nullity": 0,
+      "rank": 23,
+      "nullity": 1,
+      "columns": 24,
+      "gen": 23,
+      "note5_squared_congruence": true,
+      "note5_type_O": false,
+      "note5_opposite_orientation": true,
+      "note5_in_kernel_of_W": false,
+      "note5_with_R_sign_flipped_in_kernel": true,
+      "note5_with_R_sign_flipped_type_O": true,
+      "kernel_vector_R": "4*t*x**4 + 3*t*x**2 + t*x + 2*t + 4*x**3 + 3*x**2 + x + 3",
+      "kernel_vector_S": "3*t*x**2 + 4*t*x + 4*t + x**5 + 2*x**2 + 3*x + 2",
+      "same_cell_other_primes": {
+        "7": {
+          "rank": 23,
+          "nullity": 1,
+          "squarefree": true
+        },
+        "11": {
+          "rank": 23,
+          "nullity": 1,
+          "squarefree": true
+        },
+        "101": {
+          "rank": 23,
+          "nullity": 1,
+          "squarefree": true
+        }
+      },
+      "J_greater_than_m": true,
+      "rank_equals_gen": true
+    }
+  },
+  "note4": [
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+x+1",
+      "J": 2,
+      "rank": 8,
+      "nullity": 0,
+      "columns": 8,
+      "gen": 11,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+x+1",
+      "J": 3,
+      "rank": 12,
+      "nullity": 0,
+      "columns": 12,
+      "gen": 14,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+x+1",
+      "J": 4,
+      "rank": 16,
+      "nullity": 0,
+      "columns": 16,
+      "gen": 17,
+      "squarefree": true,
+      "J_le_m": false
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+x+1",
+      "J": 5,
+      "rank": 20,
+      "nullity": 0,
+      "columns": 20,
+      "gen": 20,
+      "squarefree": true,
+      "J_le_m": false
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+x+1",
+      "J": 6,
+      "rank": 23,
+      "nullity": 1,
+      "columns": 24,
+      "gen": 23,
+      "squarefree": true,
+      "J_le_m": false
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+1",
+      "J": 2,
+      "rank": 8,
+      "nullity": 0,
+      "columns": 8,
+      "gen": 11,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+1",
+      "J": 3,
+      "rank": 12,
+      "nullity": 0,
+      "columns": 12,
+      "gen": 14,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+1",
+      "J": 4,
+      "rank": 16,
+      "nullity": 0,
+      "columns": 16,
+      "gen": 17,
+      "squarefree": true,
+      "J_le_m": false
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "p": 5,
+      "curve": "x^3+1",
+      "J": 5,
+      "rank": 19,
+      "nullity": 1,
+      "columns": 20,
+      "gen": 20,
+      "squarefree": true,
+      "J_le_m": false
+    },
+    {
+      "d": 3,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^3+x+1",
+      "J": 2,
+      "rank": 12,
+      "nullity": 0,
+      "columns": 12,
+      "gen": 24,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^3+x+1",
+      "J": 3,
+      "rank": 18,
+      "nullity": 0,
+      "columns": 18,
+      "gen": 29,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^3+x+1",
+      "J": 4,
+      "rank": 24,
+      "nullity": 0,
+      "columns": 24,
+      "gen": 34,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 3,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^3+x+1",
+      "J": 5,
+      "rank": 30,
+      "nullity": 0,
+      "columns": 30,
+      "gen": 39,
+      "squarefree": true,
+      "J_le_m": true
+    },
+    {
+      "d": 5,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^5+x+1",
+      "J": 2,
+      "rank": 12,
+      "nullity": 0,
+      "columns": 12,
+      "gen": 36,
+      "squarefree": false,
+      "J_le_m": true
+    },
+    {
+      "d": 5,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^5+x+1",
+      "J": 3,
+      "rank": 18,
+      "nullity": 0,
+      "columns": 18,
+      "gen": 41,
+      "squarefree": false,
+      "J_le_m": true
+    },
+    {
+      "d": 5,
+      "m": 5,
+      "K": 3,
+      "p": 7,
+      "curve": "x^5+x+1",
+      "J": 4,
+      "rank": 24,
+      "nullity": 0,
+      "columns": 24,
+      "gen": 46,
+      "squarefree": false,
+      "J_le_m": true
+    }
+  ],
+  "grid_p_gt_d_plus_2K_minus_2_J_le_m": {
+    "checked": 2209,
+    "full_column_rank": 2209,
+    "drops": []
+  },
+  "grid_m_lt_p_le_d_plus_2K_minus_2_J_le_m": {
+    "checked": 2114,
+    "full_column_rank": 2114,
+    "drops": []
+  },
+  "grid_p_gt_d_plus_2K_minus_2_J_gt_m_up_to_15": {
+    "checked": 3161,
+    "nonzero_kernel": 974,
+    "below_min_2JK_gen": 206,
+    "equals_min_with_nonzero_kernel": 768,
+    "examples_below_min": [
+      {
+        "d": 3,
+        "m": 3,
+        "J": 5,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 19,
+        "nullity": 1,
+        "columns": 20,
+        "gen": 20
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 6,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 22,
+        "nullity": 2,
+        "columns": 24,
+        "gen": 23
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 7,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 25,
+        "nullity": 3,
+        "columns": 28,
+        "gen": 26
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 8,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 28,
+        "nullity": 4,
+        "columns": 32,
+        "gen": 29
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 9,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 31,
+        "nullity": 5,
+        "columns": 36,
+        "gen": 32
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 9,
+        "K": 2,
+        "p": 7,
+        "curve": "random1",
+        "rank": 31,
+        "nullity": 5,
+        "columns": 36,
+        "gen": 32
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 10,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 34,
+        "nullity": 6,
+        "columns": 40,
+        "gen": 35
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 11,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 37,
+        "nullity": 7,
+        "columns": 44,
+        "gen": 38
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 12,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 40,
+        "nullity": 8,
+        "columns": 48,
+        "gen": 41
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 13,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 43,
+        "nullity": 9,
+        "columns": 52,
+        "gen": 44
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 13,
+        "K": 2,
+        "p": 7,
+        "curve": "random1",
+        "rank": 43,
+        "nullity": 9,
+        "columns": 52,
+        "gen": 44
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "J": 14,
+        "K": 2,
+        "p": 7,
+        "curve": "x^d+1",
+        "rank": 46,
+        "nullity": 10,
+        "columns": 56,
+        "gen": 47
+      }
+    ]
+  },
+  "p_equals_d_plus_2K_minus_2_when_prime_J_le_m": {
+    "checked": 728,
+    "drops_J_le_m": 0,
+    "drops": []
+  },
+  "cap": {
+    "determinant_formula_matches": 30,
+    "determinant_formula_mismatches": 0,
+    "cap_determinant_nonzero_over_Q": 100,
+    "cap_determinant_zero_over_Q": 0,
+    "cap_numerator_primes_le_d_plus_2K_minus_2": 100,
+    "cap_prime_failures": 0,
+    "cap_prime_failure_examples": [],
+    "leading_binomial_vanishes_for_some_prime_gt_d_plus_2K_minus_2": 13,
+    "leading_binomial_examples": [
+      {
+        "d": 3,
+        "m": 12,
+        "K": 7,
+        "n": 11,
+        "p": 17,
+        "bound_K": 15,
+        "bound_m": 23
+      },
+      {
+        "d": 3,
+        "m": 13,
+        "K": 7,
+        "n": 11,
+        "p": 17,
+        "bound_K": 15,
+        "bound_m": 25
+      },
+      {
+        "d": 3,
+        "m": 13,
+        "K": 7,
+        "n": 12,
+        "p": 17,
+        "bound_K": 15,
+        "bound_m": 25
+      },
+      {
+        "d": 3,
+        "m": 13,
+        "K": 7,
+        "n": 12,
+        "p": 19,
+        "bound_K": 15,
+        "bound_m": 25
+      },
+      {
+        "d": 3,
+        "m": 13,
+        "K": 8,
+        "n": 12,
+        "p": 19,
+        "bound_K": 17,
+        "bound_m": 25
+      },
+      {
+        "d": 3,
+        "m": 14,
+        "K": 8,
+        "n": 12,
+        "p": 19,
+        "bound_K": 17,
+        "bound_m": 27
+      }
+    ],
+    "leading_binomial_vanishes_for_some_prime_gt_d_plus_2m_minus_4": 0
+  },
+  "bounded_J_threshold": [
+    {
+      "d": 3,
+      "m": 3,
+      "K": 2,
+      "mu0": 1,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 3,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 4,
+      "K": 3,
+      "mu0": 2,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 3,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 5,
+      "K": 3,
+      "mu0": 2,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 6,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 5,
+      "K": 4,
+      "mu0": 2,
+      "twoK_minus_m": 3,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 6,
+      "K": 4,
+      "mu0": 3,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 6,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 6,
+      "K": 5,
+      "mu0": 3,
+      "twoK_minus_m": 4,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 7,
+      "K": 4,
+      "mu0": 3,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 9,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 7,
+      "K": 5,
+      "mu0": 3,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 3,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 7,
+      "K": 6,
+      "mu0": 3,
+      "twoK_minus_m": 5,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 8,
+      "K": 5,
+      "mu0": 4,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 9,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 8,
+      "K": 6,
+      "mu0": 4,
+      "twoK_minus_m": 4,
+      "J_threshold_B": 3,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 8,
+      "K": 7,
+      "mu0": 4,
+      "twoK_minus_m": 6,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 9,
+      "K": 5,
+      "mu0": 4,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 12,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 9,
+      "K": 6,
+      "mu0": 4,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 6,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 9,
+      "K": 7,
+      "mu0": 4,
+      "twoK_minus_m": 5,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 9,
+      "K": 8,
+      "mu0": 4,
+      "twoK_minus_m": 7,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 10,
+      "K": 6,
+      "mu0": 5,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 12,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 10,
+      "K": 7,
+      "mu0": 5,
+      "twoK_minus_m": 4,
+      "J_threshold_B": 6,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 10,
+      "K": 8,
+      "mu0": 5,
+      "twoK_minus_m": 6,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 10,
+      "K": 9,
+      "mu0": 5,
+      "twoK_minus_m": 8,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 11,
+      "K": 6,
+      "mu0": 5,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 15,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 11,
+      "K": 7,
+      "mu0": 5,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 9,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 11,
+      "K": 8,
+      "mu0": 5,
+      "twoK_minus_m": 5,
+      "J_threshold_B": 3,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 3,
+      "m": 11,
+      "K": 9,
+      "mu0": 5,
+      "twoK_minus_m": 7,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 3,
+      "m": 11,
+      "K": 10,
+      "mu0": 5,
+      "twoK_minus_m": 9,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 3,
+      "K": 2,
+      "mu0": 1,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 5,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 4,
+      "K": 3,
+      "mu0": 2,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 5,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 5,
+      "K": 3,
+      "mu0": 2,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 10,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 5,
+      "K": 4,
+      "mu0": 2,
+      "twoK_minus_m": 3,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 6,
+      "K": 4,
+      "mu0": 3,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 10,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 6,
+      "K": 5,
+      "mu0": 3,
+      "twoK_minus_m": 4,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 7,
+      "K": 4,
+      "mu0": 3,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 15,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 7,
+      "K": 5,
+      "mu0": 3,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 5,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 7,
+      "K": 6,
+      "mu0": 3,
+      "twoK_minus_m": 5,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 8,
+      "K": 5,
+      "mu0": 4,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 15,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 8,
+      "K": 6,
+      "mu0": 4,
+      "twoK_minus_m": 4,
+      "J_threshold_B": 5,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 8,
+      "K": 7,
+      "mu0": 4,
+      "twoK_minus_m": 6,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 9,
+      "K": 5,
+      "mu0": 4,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 20,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 9,
+      "K": 6,
+      "mu0": 4,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 10,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 9,
+      "K": 7,
+      "mu0": 4,
+      "twoK_minus_m": 5,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 9,
+      "K": 8,
+      "mu0": 4,
+      "twoK_minus_m": 7,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 10,
+      "K": 6,
+      "mu0": 5,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 20,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 10,
+      "K": 7,
+      "mu0": 5,
+      "twoK_minus_m": 4,
+      "J_threshold_B": 10,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 10,
+      "K": 8,
+      "mu0": 5,
+      "twoK_minus_m": 6,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 10,
+      "K": 9,
+      "mu0": 5,
+      "twoK_minus_m": 8,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 11,
+      "K": 6,
+      "mu0": 5,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 25,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 11,
+      "K": 7,
+      "mu0": 5,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 15,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 11,
+      "K": 8,
+      "mu0": 5,
+      "twoK_minus_m": 5,
+      "J_threshold_B": 5,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 5,
+      "m": 11,
+      "K": 9,
+      "mu0": 5,
+      "twoK_minus_m": 7,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 5,
+      "m": 11,
+      "K": 10,
+      "mu0": 5,
+      "twoK_minus_m": 9,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 3,
+      "K": 2,
+      "mu0": 1,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 7,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 4,
+      "K": 3,
+      "mu0": 2,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 7,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 5,
+      "K": 3,
+      "mu0": 2,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 14,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 5,
+      "K": 4,
+      "mu0": 2,
+      "twoK_minus_m": 3,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 6,
+      "K": 4,
+      "mu0": 3,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 14,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 6,
+      "K": 5,
+      "mu0": 3,
+      "twoK_minus_m": 4,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 7,
+      "K": 4,
+      "mu0": 3,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 21,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 7,
+      "K": 5,
+      "mu0": 3,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 7,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 7,
+      "K": 6,
+      "mu0": 3,
+      "twoK_minus_m": 5,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 8,
+      "K": 5,
+      "mu0": 4,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 21,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 8,
+      "K": 6,
+      "mu0": 4,
+      "twoK_minus_m": 4,
+      "J_threshold_B": 7,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 8,
+      "K": 7,
+      "mu0": 4,
+      "twoK_minus_m": 6,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 9,
+      "K": 5,
+      "mu0": 4,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 28,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 9,
+      "K": 6,
+      "mu0": 4,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 14,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 9,
+      "K": 7,
+      "mu0": 4,
+      "twoK_minus_m": 5,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 9,
+      "K": 8,
+      "mu0": 4,
+      "twoK_minus_m": 7,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 10,
+      "K": 6,
+      "mu0": 5,
+      "twoK_minus_m": 2,
+      "J_threshold_B": 28,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 10,
+      "K": 7,
+      "mu0": 5,
+      "twoK_minus_m": 4,
+      "J_threshold_B": 14,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 10,
+      "K": 8,
+      "mu0": 5,
+      "twoK_minus_m": 6,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 10,
+      "K": 9,
+      "mu0": 5,
+      "twoK_minus_m": 8,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 11,
+      "K": 6,
+      "mu0": 5,
+      "twoK_minus_m": 1,
+      "J_threshold_B": 35,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 11,
+      "K": 7,
+      "mu0": 5,
+      "twoK_minus_m": 3,
+      "J_threshold_B": 21,
+      "covers_all_J_le_m": true,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 11,
+      "K": 8,
+      "mu0": 5,
+      "twoK_minus_m": 5,
+      "J_threshold_B": 7,
+      "covers_all_J_le_m": false,
+      "note": "bounded J"
+    },
+    {
+      "d": 7,
+      "m": 11,
+      "K": 9,
+      "mu0": 5,
+      "twoK_minus_m": 7,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    },
+    {
+      "d": 7,
+      "m": 11,
+      "K": 10,
+      "mu0": 5,
+      "twoK_minus_m": 9,
+      "J_threshold_B": null,
+      "covers_all_J_le_m": false,
+      "note": "no positive degree lower bound from this count"
+    }
+  ],
+  "elapsed_sec": 32.118
+}
